@@ -523,10 +523,8 @@ PINS = [((56, 26), 1), ((139, -4), 2), ((-77, 39), 3), ((101, -1), 4), ((-80, 28
 # ---------------------------------------------------------------- layout
 # masthead
 d.text((16, 8), "THE WORLD IN ONE DAY", font=SER_B(37), fill=NAVY)
-r1 = "55 STORIES · 13 DRAWN SCENES · 42 IN BRIEF"
-d.text((1008 - tw(r1, SAN_B(10.5)), 14), r1, font=SAN_B(10.5), fill=INK)
-r2 = "ALL TIMES UTC · EVERY STORY SOURCED"
-d.text((1008 - tw(r2, SAN(10)), 31), r2, font=SAN(10), fill=GREY)
+r1 = "55 STORIES · 9 REGIONS · 19 SOURCES · 16 FIELDS · FRI 4 DEC 2026"
+d.text((1008 - tw(r1, SAN_B(10.5)), 18), r1, font=SAN_B(10.5), fill=INK)
 d.rectangle([16, 50, 1008, 53], fill=NAVY)
 d.rectangle([16, 55, 1008, 56], fill=RED)
 # date + sub-dek
