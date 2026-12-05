@@ -59,18 +59,18 @@ def ktag(b, label):
 
 # ---------------------------------------------------------------- stories
 LEADS = [
-    (1, "1 · MIDDLE EAST · HORMUZ - WAR RISK",
+    (1, "1 · EUROPE · KYIV - WAR",
+     "Kyiv holds a day of mourning for 13 killed",
+     "Flags at half-mast and entertainment cancelled after Russian strikes on Dec 2-3 hit homes and an Obolon shopping centre, killing 13 civilians.",
+     "Source: Kyiv City Admin · Reuters", "CONFIRMED"),
+    (2, "2 · MIDDLE EAST · HORMUZ - WAR RISK",
      "Iran's Guards claim three tankers struck mines in Hormuz",
      "The IRGC said three tankers hit naval mines overnight off Oman and two more turned back. Reuters and AP could not verify it; CENTCOM said the lanes are clear of mines. A fifth of world oil transits here.",
      "Source: Reuters · AP · Al Arabiya", "REPORTED"),
-    (2, "2 · S.E. ASIA · PAPUA - UNREST",
+    (3, "3 · S.E. ASIA · PAPUA - UNREST",
      "Papua riots kill at least 62, police announce",
      "Riots erupted Tuesday after a hoax rumour about Papuan students: 62 dead, 69 injured, 11,111 evacuated. Police arrested two accused of spreading the hoax.",
      "Source: Reuters · AP", "CONFIRMED"),
-    (3, "3 · N. AMERICA · WASHINGTON - ECONOMY",
-     "US employers cut 6,000 jobs in a November shock",
-     "Payrolls unexpectedly shrank by 6,000 against forecasts of a gain, while unemployment dipped to 4.0% amid retirements and the immigration crackdown. It lands days before the Fed's rate decision.",
-     "Source: AP · BBC", "CONFIRMED"),
 ]
 
 MEDS = [
@@ -78,28 +78,32 @@ MEDS = [
      "837 dead and 545 missing as floods and landslides grip Aceh and Sumatra.", "BNPB via Indonesian press"),
     ("6.00%", "India stuns markets with a half-point rate hike",
      "The RBI hiked its key rate to 6.00% from 5.50% as inflation breached 6%.", "RBI · Reuters · WSJ"),
-    ("$50K", "Bitcoin breaks below $50,000 on AI fears",
-     "A two-year low as AI advances stoke fears over crypto encryption.", "AP · BBC"),
-    ("1,098 CT", "Botswana Star goes on show in New York",
-     "At 1,098 carats it is one of the five largest rough diamonds ever found; cutting follows the tour.", "BBC · Christie's"),
-    ("1.5M", "Newborn dies of cold as floods soak Gaza's tents",
-     "Rain flooded tents sheltering 1.5M displaced people; the UN chief urged aid access.", "Al Jazeera · UN"),
+    ("-6,000", "US payrolls shrink by 6,000 in a November shock",
+     "Forecasts expected a gain; the jobless rate held at 4.0% on the eve of the Fed's rate decision.", "AP · BBC"),
+    ("41.7°", "Sydney swelters through its first big heatwave",
+     "41.7C at Sydney Airport by 2pm, with total fire bans declared across the city.", "BoM · Reuters"),
+    ("~20%", "AI stocks slide on the OpenAI report",
+     "The WSJ reported OpenAI's revenue running ~20% below its internal goal; chip stocks fell with it.", "WSJ · Reuters"),
 ]
 
 BRIEFS = [
-    "Florida: Falcon 9 puts Canada's CHORUS radar pair in orbit (Spaceflight Now)",
-    "Pyongyang: nuclear sub's hull in final stage, Seoul says (Yonhap)",
-    "Havana: leaflet planes over Havana draw Cuba's protest (AP)",
-    "Melbourne: Woolworths' fake discounts misled shoppers, court finds (ACCC)",
-    "Kyiv: a day of mourning for the dead of the Dec 1-3 strikes (Kyiv City Admin)",
+    "Manila: Sara Duterte testifies at her impeachment trial (Philstar)",
+    "Seoul: Kospi soars, then tumbles 5% by the close (Yonhap)",
+    "Rome: 24-hour general strike stops trains across Italy (ANSA)",
+    "Riyadh: Saudis down a Houthi missile over the capital (SPA)",
+    "Pyongyang: Kim crosses home by train after the China visit (KCNA)",
+    "Montevideo: Mercosur summit as Milei and Lula meet (MercoPress)",
+    "Kampala: requiem mass bids farewell to Chameleone (Monitor)",
+    "London: flu puts a record 3,834 patients a day in hospital (Guardian)",
+    "Europe: extreme weather's 2026 cost put at EUR 112bn (Guardian)",
+    "Sudan: UN condemns the Darfur drone strike on an aid house (UN)",
+    "Lagos: Boko Haram attack kills nine travellers (Reuters)",
     "Sarov: nuke-centre blast kills 5* (AP)",
-    "New York: AI stocks drag Wall St lower (AP)",
     "Washington: 63 pardons signed in a day (AP)",
     "Maryland: Bolton jailed 6 months (AP)",
     "Texas: Fort Hood execution to proceed (AP)",
     "Washington: 2nd judge blocks Trump arch (BBC)",
     "Washington: Kennedy Ctr shut, not razed (AP)",
-    "Caracas: Gonzalez home from exile (AP)",
     "London: Kremlin call transcript fake (BBC)",
     "Paris: 40 nations vs shadow fleet (AP)",
     "London: Charles, tech chiefs set AI rules (AP)",
@@ -110,37 +114,33 @@ BRIEFS = [
     "Oslo: Nobel peace chief out (AP)",
     "Minnesota: recount flips House seat (AP)",
     "Paris: OECD lifts 2026 growth to 3.2% (OECD)",
-    "York: Trump beats O'Sullivan, snooker (BBC)",
-    "Bath: Bristol stun hosts 38-26 (BBC)",
-    "Europe: Bayern top; PSG 10 straight (AP)",
-    "Bahamas: Woods shoots 75 on return (BBC)",
-    "Denver: Broncos pay McMillian $52m (AP)",
-    "London: GBP 12m lotto claim, ticket binned (BBC)",
-    "Ireland: 21 more infant remains (BBC)",
-    "Channel: girl dies in boat crossing (BBC)",
-    "Ottawa: Carney drops 2030 climate goal (BBC)",
-    "New York: fast e-bikes to be banned (BBC)",
-    "London: pension sites back post-attack (BBC)",
-    "London: GBP 1.2bn miners' pension move (BBC)",
-    "New York: all-night stock trading plan (BBC)",
-    "London: Dion's first UK gigs in 8 yrs (BBC)",
-    "Arizona: two + dog saved from floods (BBC)",
+    "Gaza: newborn dies of cold in flooded tents (Al Jazeera)",
+    "New York: Botswana Star diamond, 1,098 carats, on show (BBC)",
+    "Markets: Bitcoin breaks below $50,000 on AI fears (AP)",
+    "Florida: Falcon 9 puts Canada's CHORUS pair in orbit (Spaceflight Now)",
+    "Pyongyang: nuclear sub's hull in final stage, Seoul says (Yonhap)",
+    "Havana: leaflet planes draw Cuba's protest (AP)",
+    "Melbourne: Woolworths' fake discounts misled shoppers (ACCC)",
+    "Geneva: Sindarov leads Gukesh 5-3 as Game 9 opens (FIDE)",
+    "The Hague: ICC Duterte trial hears an ex-rapporteur (ICC)",
+    "Washington: Rubio to meet UK, French and German aides (Reuters)",
+    "Jerusalem: Hanukkah's first candle lit at sundown (AP)",
+    "Maputo: COSAFA U-17 cup opens (COSAFA)",
+    "S. Africa: storm warnings for eight provinces (SAWS)",
+    "Gambia: vote eve - Barrow seeks a third term (Africa News)",
     "Taipei: envoy defies Beijing* (Reuters)",
-    "Jerusalem: Eisenkot races clock (Al Jazeera)",
+    "Melbourne: Monash IVF hacked, patient data stolen (ABC)",
     "Washington: troops contradict Army (AP)",
-    "Washington: trans-sports ban halted (AP)",
+    "Wellington: NZ tapped to chair UAE CPTPP talks (RNZ)",
     "Finland border: Russia builds up (Reuters)",
     "Arizona: Trump at TSMC groundbreak (AP)",
-    "USA: ex-NASA man stole rover wheel (AP)",
-    "Washington: Huang grilled on chips* (AP)",
-    "Abu Dhabi: Verstappen tops FP1 (Reuters)",
 ]
 
-TIMELINE = [("OVERNIGHT", "Soldiers contradict the Army on Iran"), ("MORNING", "Trump signs 63 pardons"),
+TIMELINE = [("OVERNIGHT", "Kim crosses home by train"), ("MORNING", "Italy strike halts trains"),
             ("MIDDAY", "Falcon 9 lifts the CHORUS pair"), ("AFTERNOON", "Payrolls shock: -6,000 jobs"),
-            ("EVENING", "Bitcoin breaks below $50,000"), ("TONIGHT", "Botswana Star unveiled in NY")]
+            ("EVENING", "Bitcoin breaks below $50,000"), ("TONIGHT", "Mercosur summit in Montevideo")]
 N_STORIES = len(LEADS) + len(MEDS) + len(BRIEFS)
-REGIONS, SOURCES, FIELDS = 9, 19, 16
+REGIONS, SOURCES, FIELDS = 9, 29, 16
 
 # ---------------------------------------------------------------- scenes
 def waves(x, y, w_, c=(255, 255, 255)):
@@ -281,7 +281,26 @@ def sc_pp(b): sc_papua(b[0], b[1], b[2] - b[0], b[3] - b[1])
 def sc_jb(b): sc_jobs(b[0], b[1], b[2] - b[0], b[3] - b[1])
 
 
-SCENES = [sc_hz, sc_pp, sc_jb]
+def sc_kyiv(x, y, w_, h):
+    d.rectangle([x, y, x + w_, y + h], fill=(104, 116, 138))
+    base = y + h
+    for i, bh in enumerate((16, 24, 13, 20, 11, 18, 14)):
+        bx = x + 4 + i * 26
+        d.rectangle([bx, base - bh, bx + 20, base], fill=(38, 44, 58))
+    px = x + w_ * .34  # flagpole, flag at half-mast
+    d.rectangle([px, y + 4, px + 2, base], fill=(220, 220, 216))
+    d.rectangle([px + 2, y + 22, px + 30, y + 29], fill=(70, 110, 180))
+    d.rectangle([px + 2, y + 29, px + 30, y + 36], fill=(240, 205, 70))
+    for i in range(6):  # candles
+        cx = x + w_ * .58 + i * 12
+        d.rectangle([cx, base - 8, cx + 4, base - 2], fill=(240, 238, 230))
+        d.ellipse([cx + 0.5, base - 13, cx + 3.5, base - 8], fill=(246, 170, 60))
+
+
+def sc_kv(b): sc_kyiv(b[0], b[1], b[2] - b[0], b[3] - b[1])
+
+
+SCENES = [sc_kv, sc_hz, sc_pp]
 
 def lead_card(x, y, w_, h, story, scene):
     num, kick, head, body, src, cp = story
@@ -305,18 +324,23 @@ def med_icon(kind, x, y):
         d.ellipse([x - 10, y - 10, x - 2, y - 2], outline=NAVY, width=2)
         d.ellipse([x + 2, y + 2, x + 10, y + 10], outline=NAVY, width=2)
         d.line([x + 8, y - 10, x - 8, y + 10], fill=RED, width=2)
-    elif kind == 2:  # coin
-        d.ellipse([x - 11, y - 11, x + 11, y + 11], outline=GOLD, width=2)
-        d.text((x, y), "B", font=SANS_B(14), fill=GOLD, anchor="mm")
-    elif kind == 3:  # star
-        pts = []
-        for i in range(10):
-            ang = -math.pi / 2 + i * math.pi / 5; r = 11 if i % 2 == 0 else 4.5
-            pts.append((x + r * math.cos(ang), y + r * math.sin(ang)))
-        d.polygon(pts, fill=GOLD)
-    else:  # tent
-        d.polygon([(x - 12, y + 9), (x, y - 11), (x + 12, y + 9)], outline=NAVY, width=2)
-        d.polygon([(x - 4, y + 9), (x, y - 2), (x + 4, y + 9)], fill=RED)
+    elif kind == 2:  # chart down
+        d.line([x - 11, y - 10, x - 11, y + 10], fill=GREY, width=2)
+        d.line([x - 11, y + 10, x + 11, y + 10], fill=GREY, width=2)
+        d.line([x - 8, y - 6, x - 2, y - 1, x + 3, y + 3, x + 9, y + 7], fill=RED, width=2)
+    elif kind == 3:  # thermometer
+        d.rounded_rectangle([x - 3, y - 12, x + 3, y + 4], radius=3, outline=RED, width=2)
+        d.ellipse([x - 6, y + 2, x + 6, y + 14], outline=RED, width=2)
+        d.ellipse([x - 3, y + 5, x + 3, y + 11], fill=RED)
+        d.rectangle([x - 1, y - 8, x + 1, y + 6], fill=RED)
+    else:  # chip
+        d.rectangle([x - 8, y - 8, x + 8, y + 8], outline=NAVY, width=2)
+        d.rectangle([x - 3, y - 3, x + 3, y + 3], fill=NAVY)
+        for o in (-5, 0, 5):
+            d.line([x - 12, y + o, x - 8, y + o], fill=NAVY, width=2)
+            d.line([x + 8, y + o, x + 12, y + o], fill=NAVY, width=2)
+            d.line([x + o, y - 12, x + o, y - 8], fill=NAVY, width=2)
+            d.line([x + o, y + 8, x + o, y + 12], fill=NAVY, width=2)
 
 def med_card(x, y, w_, h, i, fig, head, body, src):
     d.rectangle([x, y, x + w_, y + h], fill=CARD, outline=LINE)
@@ -331,7 +355,7 @@ M = 28
 text(M, 14, "THE WORLD IN ONE DAY", SANS_B(13), RED)
 text(W - M, 14, f"{N_STORIES} STORIES · {REGIONS} REGIONS · FRI 4 DEC 2026", SANS_B(11), INK, anchor="ra")
 text(M, 32, "Friday 4 December 2026", SERIF_B(52))
-text(M, 92, "Iran's mine claim, unverified, rattles Hormuz · Papua's toll reaches 62 · India stuns with a 6.00% rate shock · Sumatra counts 837 dead",
+text(M, 92, "Kyiv mourns 13 killed · Iran's mine claim rattles Hormuz · Papua's toll reaches 62 · India stuns with a 6.00% rate shock",
      SERIF_I(15), RED)
 d.line([M, 120, W - M, 120], fill=INK, width=3)
 
@@ -374,7 +398,7 @@ mx, my = M, boty + 18
 d.rectangle([mx, my, mx + MAPW, my + MAPH], fill=(206, 222, 234), outline=LINE)
 for poly in POLY:
     d.polygon([(mx + px * MAPW / 280, my + py * MAPH / 118) for px, py in poly], fill=LAND, outline=(170, 158, 128))
-PINS = {1: (158, 52), 2: (252, 82), 3: (36, 38), 4: (205, 72), 5: (193, 62), 6: (137, 30), 7: (44, 44), 8: (156, 55)}
+PINS = {1: (150, 28), 2: (158, 52), 3: (252, 82), 4: (205, 72), 5: (193, 62), 6: (36, 38), 7: (250, 90), 8: (26, 40)}
 for n, (px, py) in PINS.items():
     cx, cyy = mx + px * MAPW / 280, my + py * MAPH / 118
     d.ellipse([cx - 7, cyy - 7, cx + 7, cyy + 7], fill=RED if n <= 3 else NAVY)
@@ -383,7 +407,7 @@ for n, (px, py) in PINS.items():
 dy = my + MAPH + 12
 d.rectangle([M, dy, M + MAPW, dy + 128], fill=(250, 238, 226), outline=RED)
 text(M + 8, dy + 6, "DATE CHECK - NOT 4 DECEMBER NEWS", SANS_B(9.5), RED)
-block(M + 8, dy + 22, "India delimitation vote (3 Dec) · Kyiv mall strike (3 Dec) · WMO El Nino warning (3 Dec) · UBS billionaires (3 Dec) · Senegal boat toll (2 Dec) · Sumatra's 916 toll is 5 Dec news. *Sarov, Taipei and the Huang hearing: late 3 Dec, first reported 4 Dec.", SANS(9), MAPW - 16, 12.5, INK)
+block(M + 8, dy + 22, "Jensen Huang's Senate hearing (3 Dec) · India delimitation vote (3 Dec) · WMO El Nino warning (3 Dec) · UBS billionaires (3 Dec) · Senegal boat toll (2 Dec) · Sumatra's 916 toll is 5 Dec news. *Sarov and the Taipei remarks: late 3 Dec, first reported 4 Dec.", SANS(9), MAPW - 16, 12.5, INK)
 
 bx = M + MAPW + 18
 text(bx, boty, "AND ALSO - THE REST OF FRIDAY", SANS_B(11), NAVY)
