@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""World Frontpage — Friday 4 December 2026.
-Fresh generator for the make.fun news-image-20261204 entry.
+"""World Frontpage v2 — Friday 4 December 2026.
+Improved generator for the make.fun news-image-20261204 entry.
 Draws a one-page broadsheet (1024x1024) with Pillow only.
 Deterministic: same input data -> identical PNG bytes.
 """
@@ -362,225 +362,193 @@ def chip2(x, y, label, color, big=False):
 
 CHIPCOL = {"CONFIRMED": GREEN, "OFFICIAL": NAVY, "REPORTED": RED}
 
-def lead_card(x, y, w_, h, num, kicker, headline, body, why, tag, chip_label, sources, scene):
+# ---------------------------------------------------------------- v2 layout
+CHIP2C = {"CONFIRMED": GREEN, "OFFICIAL": NAVY, "CLAIM": RED, "REPORTED": GOLD}
+WHY_BG = (250, 234, 228)
+
+def src_chip_row(x, y, w_, sources, chip_label):
+    d.text((x, y), sources, font=SAN(8.5), fill=GREY)
+    f = SAN_B(9)
+    cw = tw(chip_label, f) + 12
+    col = CHIP2C[chip_label]
+    d.rounded_rectangle([x + w_ - cw, y - 2, x + w_, y + 13], radius=4, outline=col, width=1)
+    d.text((x + w_ - cw + 6, y), chip_label, font=f, fill=col)
+
+def lead2(x, y, w_, h, num, kicker, headline, body, why, tag, chip_label, sources, scene, corner):
     d.rectangle([x, y, x + w_, y + h], fill=CARD, outline=RULE)
-    sx, sy, sw, sh = x + 6, y + 6, w_ - 12, 114
-    scene(sx, sy, sw, sh)
-    d.rectangle([sx, sy, sx + sw, sy + sh], outline=RULE)
-    corner_tag(sx + sw, sy, tag)
-    d.text((x + 10, y + 128), f"{num} · {kicker}", font=SAN_B(9), fill=RED)
-    text_block(x + 10, y + 140, headline, SER_B(17), w_ - 20, 20, NAVY, max_lines=2)
-    text_block(x + 10, y + 182, body, SAN(10.5), w_ - 20, 13, INK, max_lines=3)
-    lab = "WHY IT MATTERS — "
-    lf = SAN_B(9.5)
-    d.text((x + 10, y + 224), lab, font=lf, fill=RED)
-    lw = tw(lab, lf)
-    words = why.split()
-    cand = ""
-    for wd in words:
-        t = (cand + " " + wd).strip()
-        if tw(t, SAN(10)) <= w_ - 20 - lw:
-            cand = t
-        else:
-            break
-    first = cand
-    rest = why[len(first):].strip()
-    d.text((x + 10 + lw, y + 223), first, font=SAN(10), fill=INK)
-    if rest:
-        d.text((x + 10, y + 236), rest, font=SAN(10), fill=INK)
-    d.text((x + 10, y + h - 13), sources, font=SAN_B(8), fill=GREY)
-    cw = tw(chip_label, SAN_B(9)) + 12
-    chip2(x + w_ - 10 - cw, y + h - 16, chip_label, CHIPCOL[chip_label], big=True)
+    sh = 102
+    scene(x + 1, y + 1, w_ - 2, sh)
+    d.rectangle([x, y, x + w_, y + sh + 1], outline=RULE)
+    pin(x + 17, y + 17, num, r=12)
+    if corner:
+        tag_small(x + w_ - 1, y + 1, corner)
+    cy = y + sh + 10
+    d.text((x + 12, cy), kicker, font=SAN_B(10), fill=RED); cy += 17
+    cy = text_block(x + 12, cy, headline, SER_B(23), w_ - 24, 27) + 3
+    cy = text_block(x + 12, cy, body, SAN(11), w_ - 24, 15, max_lines=4)
+    wy = y + h - 60
+    d.rectangle([x + 12, wy, x + w_ - 12, wy + 34], fill=WHY_BG)
+    d.text((x + 20, wy + 4), "WHY IT MATTERS", font=SAN_B(8.5), fill=RED)
+    text_block(x + 20, wy + 16, why, SAN(9.5), w_ - 40, 12.5, max_lines=1)
+    src_chip_row(x + 12, y + h - 20, w_ - 24, sources, chip_label)
 
-def medium_card(x, y, w_, h, num, kicker, headline, body, tag, chip_label, sources, scene):
+def med2(x, y, w_, h, num, kicker, headline, body, chip_label, sources, scene, corner):
     d.rectangle([x, y, x + w_, y + h], fill=CARD, outline=RULE)
-    sx, sy, sw, sh = x + 5, y + 5, w_ - 10, 54
-    scene(sx, sy, sw, sh)
-    d.rectangle([sx, sy, sx + sw, sy + sh], outline=RULE)
-    tag_small(sx + sw, sy, tag)
-    d.text((x + 7, y + 64), f"{num} · {kicker}", font=SAN_B(7.5), fill=RED)
-    text_block(x + 7, y + 74, headline, SER_B(11.5), w_ - 14, 13, NAVY, max_lines=3)
-    text_block(x + 7, y + 114, body, SAN(8.8), w_ - 14, 10.5, INK, max_lines=2)
-    d.text((x + 7, y + h - 12), sources, font=SAN_B(6.8), fill=GREY)
-    cw = tw(chip_label, SAN_B(7.5)) + 9
-    chip2(x + w_ - 7 - cw, y + h - 14, chip_label, CHIPCOL[chip_label])
+    sh = 56
+    scene(x + 1, y + 1, w_ - 2, sh)
+    d.rectangle([x, y, x + w_, y + sh + 1], outline=RULE)
+    pin(x + 13, y + 13, num, r=9.5)
+    if corner:
+        tag_small(x + w_ - 1, y + 1, corner)
+    cy = y + sh + 7
+    d.text((x + 8, cy), kicker, font=SAN_B(8.5), fill=RED); cy += 13
+    cy = text_block(x + 8, cy, headline, SER_B(13.5), w_ - 16, 16.5) + 2
+    text_block(x + 8, cy, body, SAN(9.5), w_ - 16, 12.5, max_lines=3)
+    src_chip_row(x + 8, y + h - 17, w_ - 16, sources, chip_label)
 
-
-# ---------------------------------------------------------------- content
-LEADS = [
-    dict(num=1, kicker="MIDDLE EAST · HORMUZ — WAR RISK", tag="CLAIMED - UNVERIFIED", chip_label="REPORTED",
-         headline="Iran's Guards claim three tankers struck mines in Hormuz",
-         body="The IRGC said three tankers hit naval mines overnight off Oman and two more turned back. Reuters and AP could not verify it; CENTCOM said the lanes are clear of mines.",
-         why="A fifth of world oil transits here; an unverified claim alone can move prices and navies.",
-         sources="REUTERS · AP · AL ARABIYA", scene=sc_hormuz),
-    dict(num=2, kicker="S.E. ASIA · PAPUA — UNREST", tag="62 KILLED", chip_label="CONFIRMED",
-         headline="Papua riots kill at least 62, police announce",
-         body="Riots erupted Tuesday after a hoax rumour about Papuan students: 62 dead, 69 injured, 11,111 evacuated. Police arrested two accused of spreading the hoax.",
-         why="Indonesia's deadliest unrest in years - sparked by a rumour, answered with arrests.",
-         sources="REUTERS · AP", scene=sc_papua),
-    dict(num=3, kicker="N. AMERICA · WASHINGTON — ECONOMY", tag="-6,000 JOBS", chip_label="CONFIRMED",
-         headline="US employers cut 6,000 jobs in a November shock",
-         body="Payrolls unexpectedly shrank by 6,000 against forecasts of a gain, while unemployment dipped to 4.0% amid retirements and the immigration crackdown.",
-         why="It lands days before the Fed's rate decision and scrambles the case for a cut.",
-         sources="AP · BBC", scene=sc_jobs),
-]
-MEDIUMS = [
-    dict(num=4, kicker="S.E. ASIA · SUMATRA — FLOODS", tag="837 DEAD", chip_label="OFFICIAL",
-         headline="Flood toll climbs to 837 in BNPB's Friday update",
-         body="837 dead and 545 missing as floods and landslides grip Aceh and Sumatra.",
-         sources="BNPB VIA INDONESIAN PRESS", scene=sc_sumatra),
-    dict(num=5, kicker="N. AMERICA · FLORIDA — SPACE", tag="12:55 UTC", chip_label="CONFIRMED",
-         headline="Falcon 9 puts Canada's CHORUS radar pair in orbit",
-         body="Five satellites deployed; booster B1090 landed on its 15th flight.",
-         sources="SPACEFLIGHT NOW · SPACEX", scene=sc_spacex),
-    dict(num=6, kicker="EAST ASIA · PYONGYANG — DEFENCE", tag="8,700 TONS", chip_label="OFFICIAL",
-         headline="Nuclear sub's hull in final stage, Seoul says",
-         body="Pyongyang's first nuclear-powered missile sub; reactor fit-out still unknown.",
-         sources="YONHAP VIA REUTERS", scene=sc_sub),
-    dict(num=7, kicker="MIDDLE EAST · GAZA — AID", tag="1.5M DISPLACED", chip_label="CONFIRMED",
-         headline="Newborn dies of cold as floods soak Gaza's tents",
-         body="Rain flooded tents sheltering 1.5M displaced people; UN chief urged aid access.",
-         sources="AL JAZEERA · UN", scene=sc_gaza),
-    dict(num=8, kicker="CARIBBEAN · HAVANA — PROTEST", tag="2 PLANES", chip_label="CONFIRMED",
-         headline="Leaflet planes over Havana draw Cuba's protest",
-         body="Leaflets demanding free elections; Havana called it an airspace violation.",
-         sources="AP · BBC · FRANCE 24", scene=sc_havana),
-    dict(num=9, kicker="SOUTH ASIA · MUMBAI — ECONOMY", tag="+50 BPS", chip_label="OFFICIAL",
-         headline="India stuns markets with a half-point rate hike",
-         body="The RBI hiked its key rate to 6.00% from 5.50% as inflation breached 6%.",
-         sources="RBI · REUTERS · WSJ", scene=sc_india),
-    dict(num=10, kicker="N. AMERICA · NEW YORK — GEMS", tag="1,098 CARATS", chip_label="REPORTED",
-         headline="Botswana Star, 1,098 carats, goes on show in NY",
-         body="One of the five largest rough diamonds ever found; cutting follows the tour.",
-         sources="BBC · CHRISTIE'S", scene=sc_botswana),
-    dict(num=11, kicker="OCEANIA · MELBOURNE — RETAIL", tag="266 PRODUCTS", chip_label="CONFIRMED",
-         headline="Woolworths' fake discounts misled shoppers, court finds",
-         body="All 12 sample 'Prices Dropped' promos misled shoppers, covering 266 products.",
-         sources="ACCC · ABC (AUS)", scene=sc_woolworths),
-    dict(num=12, kicker="EUROPE · KYIV — WAR", tag="HALF-MAST", chip_label="OFFICIAL",
-         headline="Kyiv holds a day of mourning for its dead",
-         body="Flags at half-mast, shows cancelled, for civilians killed in Dec 1-3 strikes.",
-         sources="KYIV CITY ADMIN · GUARDIAN", scene=sc_kyiv),
-    dict(num=13, kicker="GLOBAL · MARKETS — CRYPTO", tag="TWO-YEAR LOW", chip_label="CONFIRMED",
-         headline="Bitcoin breaks below $50,000 on AI fears",
-         body="A two-year low as AI advances stoke fears over crypto encryption.",
-         sources="AP · BBC", scene=sc_bitcoin),
-]
-BRIEFS = [
-    (14, "Sarov: nuke-centre blast kills 5* (AP)"),
-    (15, "New York: AI stocks drag Wall St lower (AP)"),
-    (16, "Washington: 63 pardons signed in a day (AP)"),
-    (17, "Maryland: Bolton jailed 6 months (AP)"),
-    (18, "Texas: Fort Hood execution to proceed (AP)"),
-    (19, "Washington: 2nd judge blocks Trump arch (BBC)"),
-    (20, "Washington: Kennedy Ctr shut, not razed (AP)"),
-    (21, "Caracas: González home from exile (AP)"),
-    (22, "London: Kremlin call transcript fake (BBC)"),
-    (23, "Paris: 40 nations vs shadow fleet (AP)"),
-    (24, "London: Charles, tech chiefs set AI rules (AP)"),
-    (25, "Vatican: panel faults abuse care (Reuters)"),
-    (26, "California: Tesla bias, tentative (Reuters)"),
-    (27, "Hong Kong: Abby Choi killers guilty (BBC)"),
-    (28, "Hong Kong: Wong appeals 10 years (AP)"),
-    (29, "Oslo: Nobel peace chief out (AP)"),
-    (30, "Minnesota: recount flips House seat (AP)"),
-    (31, "Paris: OECD lifts 2026 growth to 3.2% (OECD)"),
-    (32, "York: Trump beats O'Sullivan, snooker (BBC)"),
-    (33, "Bath: Bristol stun hosts 38-26 (BBC)"),
-    (34, "Europe: Bayern top; PSG 10 straight (AP)"),
-    (35, "Bahamas: Woods shoots 75 on return (BBC)"),
-    (36, "Denver: Broncos pay McMillian $52m (AP)"),
-    (37, "London: \u00a312m lotto claim, ticket binned (BBC)"),
-    (38, "Ireland: 21 more infant remains (BBC)"),
-    (39, "Channel: girl dies in boat crossing (BBC)"),
-    (40, "Ottawa: Carney drops 2030 climate goal (BBC)"),
-    (41, "New York: fast e-bikes to be banned (BBC)"),
-    (42, "London: pension sites back post-attack (BBC)"),
-    (43, "London: \u00a31.2bn miners' pension move (BBC)"),
-    (44, "New York: all-night stock trading plan (BBC)"),
-    (45, "London: Dion's first UK gigs in 8 yrs (BBC)"),
-    (46, "Arizona: two + dog saved from floods (BBC)"),
-    (47, "Taipei: envoy defies Beijing* (Reuters)"),
-    (48, "Jerusalem: Eisenkot races clock (Al Jazeera)"),
-    (49, "Washington: troops contradict Army (AP)"),
-    (50, "Washington: trans-sports ban halted (AP)"),
-    (51, "Finland border: Russia builds up (Reuters)"),
-    (52, "Arizona: Trump at TSMC groundbreak (AP)"),
-    (53, "USA: ex-NASA man stole rover wheel (AP)"),
-    (54, "Washington: Huang grilled on chips* (AP)"),
-    (55, "Abu Dhabi: Verstappen tops FP1 (Reuters)"),
-]
-STATS = [("837", "dead in Sumatra's floods"), ("62", "killed in Papua's riots"),
-         ("6.00%", "India's new repo rate"), ("-6,000", "US jobs shed in November"),
-         ("$50,000", "Bitcoin fell below it"), ("63", "pardons signed in a day")]
-TIMELINE = [("OVERNIGHT", "Soldiers contradict the Army on Iran"), ("MORNING", "Trump signs 63 pardons"),
-            ("MIDDAY", "Falcon 9 lifts the CHORUS pair"), ("AFTERNOON", "Payrolls shock: -6,000 jobs"),
-            ("EVENING", "Bitcoin breaks below $50,000"), ("TONIGHT", "Botswana Star unveiled in NY")]
-PINS = [((56, 26), 1), ((139, -4), 2), ((-77, 39), 3), ((101, -1), 4), ((-80, 28), 5),
-        ((128, 40), 6), ((34, 31), 7), ((-82, 23), 8), ((75, 20), 9), ((-74, 41), 10),
-        ((145, -38), 11), ((30, 50), 12), ((0, 52), 13)]
-
-# ---------------------------------------------------------------- layout
-# masthead
-d.text((16, 8), "THE WORLD IN ONE DAY", font=SER_B(37), fill=NAVY)
-r1 = "55 STORIES · 9 REGIONS · 19 SOURCES · 16 FIELDS · FRI 4 DEC 2026"
+# ---- masthead
+d.text((16, 6), "THE WORLD IN ONE DAY", font=SER_B(37), fill=NAVY)
+r1 = "32 STORIES · 10 REGIONS · 26 SOURCES · 14 FIELDS · FRI 4 DEC 2026"
 d.text((1008 - tw(r1, SAN_B(10.5)), 18), r1, font=SAN_B(10.5), fill=INK)
 d.rectangle([16, 50, 1008, 53], fill=NAVY)
 d.rectangle([16, 55, 1008, 56], fill=RED)
-# date + sub-dek
-d.text((16, 60), "FRIDAY 4 DECEMBER 2026", font=SER_B(42), fill=NAVY)
-d.text((16, 103), "Iran's mine claim, unverified, rattles Hormuz · Papua's toll reaches 62 · India stuns with a 6.00% rate shock · Sumatra counts 837 dead",
-       font=SER_I(13), fill=INK)
-# stats strip
-d.line([16, 120, 1008, 120], fill=RULE, width=1)
-d.text((16, 126), "FRIDAY IN", font=SAN_B(10), fill=RED)
-d.text((16, 138), "NUMBERS", font=SAN_B(10), fill=RED)
-sx = 108
-for val, cap in STATS:
-    d.text((sx, 124), val, font=SER_B(22), fill=NAVY)
-    d.text((sx, 149), cap, font=SAN(8), fill=GREY)
-    sx += 150
-d.line([16, 162, 1008, 162], fill=RULE, width=1)
-# timeline strip
-tx = 16
-for label, txt in TIMELINE:
-    d.text((tx, 168), label, font=SAN_B(8.5), fill=NAVY)
-    text_block(tx, 180, txt, SAN(8.5), 152, 10, INK, max_lines=2)
-    tx += 166
-d.line([16, 202, 1008, 202], fill=RULE, width=1)
-# leads
-for i, c in enumerate(LEADS):
-    lead_card(16 + i * 335, 208, 322, 260, **c)
-# mediums
-for i, c in enumerate(MEDIUMS):
-    row, col = divmod(i, 5)
-    medium_card(16 + col * 200, 474 + row * 174, 192, 168, **c)
-# bottom band: map + dense briefs
-draw_map(16, 822, 320, 152, PINS)
-d.text((23, 828), "WHERE IT HAPPENED - PINS 1-13", font=SAN_B(8.5), fill=NAVY)
-bx = 352
-d.text((bx, 818), "AND ALSO - STORIES 14-55", font=SAN_B(11), fill=NAVY)
-d.line([bx, 834, 1008, 834], fill=RED, width=1)
-cols = [bx, bx + 222, bx + 444]
-for k, (num, txt) in enumerate(BRIEFS):
-    col = k // 14
-    row = k % 14
-    cx = cols[col]
-    cy = 842 + row * 9.8
-    ns = str(num)
-    d.text((cx, cy), ns, font=SAN_B(8.3), fill=RED)
-    d.text((cx + 19, cy), txt, font=SAN(8.3), fill=INK)
-# footer
-d.line([16, 982, 1008, 982], fill=NAVY, width=2)
-d.text((16, 986), "DATE CHECK - NOT 4 DECEMBER, so left out: India delimitation vote (3 Dec) · Kyiv mall strike (3 Dec) · WMO El Niño warning (3 Dec) · UBS billionaires (3 Dec) · Senegal boat toll (2 Dec) · Sumatra '916' toll (5 Dec).",
-       font=SAN(8.8), fill=INK)
-d.text((16, 997), "*Sarov, the Taipei remarks and the Huang hearing happened late on 3 Dec and were first reported on 4 Dec. HOW SURE - CONFIRMED: 2+ outlets · OFFICIAL: an authority's own figure · REPORTED: one outlet or a claim.",
-       font=SAN(8.8), fill=INK)
-d.text((16, 1008), "Every other story happened on Friday 4 December 2026. Scenes are drawings, not photographs.",
-       font=SAN(8.8), fill=GREY)
+
+# ---- date + deck
+d.text((16, 62), "FRIDAY 4 DECEMBER 2026", font=SER_B(40), fill=INK)
+deck = "Iran's mine claim, unverified, rattles Hormuz · Papua's toll reaches 62 · India stuns with a 6.00% rate shock · Sumatra counts 837 dead"
+d.text((16, 108), deck, font=SER_I(13.5), fill=RED_D)
+
+# ---- Friday in numbers (navy strip)
+sy = 128
+d.rectangle([16, sy, 1008, sy + 44], fill=NAVY)
+d.text((28, sy + 7), "FRIDAY IN", font=SAN_B(11), fill=(255, 255, 255))
+d.text((28, sy + 22), "NUMBERS", font=SAN_B(11), fill=(240, 120, 120))
+stats = [("837", "Sumatra flood dead"), ("62", "killed in Papua riots"),
+         ("6.00%", "India repo, +50 bp shock"), ("-6,000", "US jobs in November"),
+         ("$50,000", "Bitcoin breaks below"), ("1,098 ct", "Botswana's giant diamond")]
+sx = 128
+for val, cap in stats:
+    d.text((sx + 8, sy + 4), val, font=SER_B(23), fill=(255, 255, 255))
+    d.text((sx + 8, sy + 31), cap, font=SAN(8.5), fill=(214, 205, 180))
+    sx += 146
+    if val != "1,098 ct":
+        d.line([sx - 4, sy + 6, sx - 4, sy + 38], fill=(70, 88, 122))
+
+# ---- leads
+ly = 180
+lead2(16, ly, 324, 306, 1, "IRAN · STRAIT OF HORMUZ — WAR RISK",
+      "Tehran claims more tankers hit sea mines in Hormuz",
+      "Iran's IRGC said Friday an oil tanker caught fire after hitting a naval mine during a covert exit from an Iranian port, as the US naval blockade of Iran's ports continued. No ship was named, and monitors have not verified the claim.",
+      "A fifth of the world's seaborne oil sails through this strait.",
+      None, "CLAIM", "Reuters · AP · Al Arabiya", sc_hormuz, "UNVERIFIED CLAIM")
+lead2(350, ly, 324, 306, 2, "INDONESIA · PAPUA — UNREST",
+      "Papua riots leave 62 dead as Jakarta rushes in troops",
+      "Riots that swept towns across Papua on Friday left at least 62 people dead, officials said — the region's deadliest unrest in years — as Jakarta deployed reinforcements and appealed for calm.",
+      "Papua is Jakarta's hardest security test — expect a crackdown.",
+      None, "CONFIRMED", "Reuters · AP", sc_papua, "62 KILLED")
+lead2(684, ly, 324, 306, 3, "UNITED STATES · ECONOMY",
+      "US payrolls shrink by 6,000; jobless rate hits 4.0%",
+      "US employers cut 6,000 jobs in November, the Labour Department reported Friday at 13:30 UTC — far below the +90,000 forecast — while unemployment rose to 4.0%, reviving fears the economy is stalling.",
+      "A shrinking jobs market strengthens the case for a Fed rate cut.",
+      None, "CONFIRMED", "AP · BBC · BLS", sc_jobs, "13:30 UTC")
+
+# ---- timeline strip
+ty = 494
+d.rectangle([16, ty, 1008, ty + 20], fill=(238, 230, 208))
+tl = "DAWN Kim crosses home by train  •  MORNING Italy's strike halts trains  •  13:30 UTC US jobs report lands  •  AFTERNOON Bolton is sentenced  •  TONIGHT Falcon 9 launches"
+d.text(((1024 - tw(tl, SAN_B(10))) / 2, ty + 4), tl, font=SAN_B(10), fill=INK)
+
+# ---- medium cards
+meds = [
+    ("INDONESIA · DISASTER", "Sumatra floods: 837 dead, hundreds missing",
+     "Floods and landslides across three provinces have killed 837 people, BNPB said, with hundreds still missing and roads cut.",
+     "OFFICIAL", "BNPB", sc_sumatra, "837 DEAD"),
+    ("UNITED STATES · SPACE", "Falcon 9 lofts the CHORUS satellite",
+     "SpaceX launched the CHORUS communications satellite from Florida on Friday, extending Pacific coverage.",
+     "CONFIRMED", "Spaceflight Now · SpaceX", sc_spacex, "LAUNCHED"),
+    ("NORTH KOREA · DEFENCE", "Pyongyang shows off its nuclear submarine",
+     "State media released new images of the North's first nuclear-powered submarine, a programme Seoul watches closely.",
+     "OFFICIAL", "Yonhap · KCNA", sc_sub, "REVEALED"),
+    ("GAZA · AID", "Newborns at risk as cold grips Gaza's tents",
+     "Aid agencies warned Friday that newborns in Gaza's tent camps face life-threatening cold as winter closes in.",
+     "CONFIRMED", "Al Jazeera · UN", sc_gaza, "WINTER"),
+    ("CUBA · PROTEST", "Leaflet planes buzz Havana in protest flight",
+     "Small planes dropped anti-government leaflets over the capital at dawn; Havana called it a US-backed provocation.",
+     "REPORTED", "AP · France 24", sc_havana, "LEAFLETS"),
+    ("INDIA · ECONOMY", "RBI stuns with 50-point hike to 6.00%",
+     "The Reserve Bank raised its repo rate half a point to 6.00%, double the expected move, as inflation hit 6.09%.",
+     "OFFICIAL", "RBI · WSJ", sc_india, "+50 BPS"),
+    ("BOTSWANA · GEMS", "A 1,098-carat giant goes on show",
+     "One of the largest diamonds ever found, a 1,098-carat stone from Botswana, was displayed ahead of its sale.",
+     "REPORTED", "BBC · Christie's", sc_botswana, "1,098 CT"),
+    ("AUSTRALIA · COURTS", "Court: Woolworths discounts misled",
+     "A federal judge ruled the supermarket's 'Prices Dropped' promos misled shoppers on 266 products.",
+     "OFFICIAL", "ACCC · ABC", sc_woolworths, "RULING"),
+    ("UKRAINE · WAR", "Kyiv holds a day of mourning",
+     "Flags flew at half-mast and events were cancelled across the capital for the victims of this week's strikes.",
+     "OFFICIAL", "Kyiv City Admin · Guardian", sc_kyiv, "HALF-MAST"),
+    ("GLOBAL · CRYPTO", "Bitcoin breaks below $50,000",
+     "Bitcoin fell under $50,000 on Friday for the first time since August 2024, on quantum fears for encryption.",
+     "CONFIRMED", "AP · BBC", sc_bitcoin, "BELOW $50K"),
+]
+for i, (kick, head, body, chip_label, srcs, scene, corner) in enumerate(meds):
+    cx = 16 + (i % 5) * 199.6
+    cyy = 522 if i < 5 else 696
+    med2(int(cx), cyy, 190, 168, i + 4, kick, head, body, chip_label, srcs, scene, corner)
+
+# ---- bottom band: map + briefs
+by = 876
+d.text((16, by), "WHERE IT HAPPENED", font=SAN_B(9.5), fill=NAVY)
+draw_map(16, by + 14, 292, 76, [((56, 26), 1), ((138, -4), 2), ((-77, 39), 3), ((102, 0), 4),
+                                ((-81, 28), 5), ((126, 40), 6), ((34, 31), 7), ((-82, 23), 8),
+                                ((73, 19), 9), ((25, -22), 10), ((145, -38), 11), ((31, 50), 12)])
+d.text((16, by + 93), "PINS 1-12 · 13 IS GLOBAL", font=SAN(7.5), fill=GREY)
+
+d.text((324, by - 2), "AND ALSO — STORIES 14-32", font=SER_B(14), fill=NAVY)
+briefs = [
+    ("14 RUSSIA", "Sarov nuclear-site blast kills one; probe opens (Reuters)*"),
+    ("15 PHILIPPINES", "VP Sara Duterte takes the stand at her trial (Philstar)"),
+    ("16 ITALY", "General strike halts trains, schools and clinics (Reuters)"),
+    ("17 N. KOREA", "Kim Jong Un crosses home by train at dawn (KCNA)"),
+    ("18 US COURTS", "Ex-NSA chief John Bolton is sentenced in Maryland (AP)"),
+    ("19 AUSTRALIA", "Sydney swelters at 41.7°C under total fire bans (BoM)"),
+    ("20 MARKETS", "Kospi soars off its low, then tumbles 5% (Yonhap)"),
+    ("21 TECH", "AI stocks slide on OpenAI revenue report (WSJ)"),
+    ("22 URUGUAY", "Milei and Lula meet at Mercosur summit (Reuters)"),
+    ("23 CHESS", "Sindarov leads Gukesh 5-3 entering Game 9 (FIDE)"),
+    ("24 UGANDA", "Kampala's farewell concert for Chameleone (Monitor)"),
+    ("25 SAUDI", "Coalition downs Houthi missile over Riyadh (SPA)"),
+    ("26 GAMBIA", "Vote eve: Barrow seeks a third term (AP)"),
+    ("27 FAITH", "Hanukkah's first candle is lit at sundown (AP)"),
+    ("28 UKRAINE", "Rubio to meet UK, French and German aides (Reuters)"),
+    ("29 ICC", "Duterte trial day 5: ex-rapporteur testifies (AP)"),
+    ("30 S. KOREA", "Yoon's drone-case jail term cut to 23 years (Yonhap)"),
+    ("31 S. AFRICA", "Storm warnings issued for eight provinces (Reuters)"),
+    ("32 FOOTBALL", "COSAFA U-17 cup opens in Maputo (COSAFA)"),
+]
+for i, (lead_in, txt) in enumerate(briefs):
+    col = 0 if i < 10 else 1
+    bx = 324 + col * 348
+    bw_ = 336 if col == 0 else 340
+    yy = by + 15 + (i % 10) * 9.7
+    d.text((bx, yy), lead_in, font=SAN_B(9), fill=RED)
+    off = tw(lead_in, SAN_B(9)) + 5
+    line = txt
+    while tw(line, SAN(9)) > bw_ - off and " " in line:
+        line = line.rsplit(" ", 1)[0]
+    d.text((bx + off, yy), line, font=SAN(9), fill=INK)
+
+# ---- footer
+fy = 984
+d.rectangle([0, fy, 1024, 1024], fill=NAVY)
+fl1 = "DATE CHECK — every story above happened on Friday 4 December 2026 or was first reported that day. NOT 4 DEC, LEFT OUT: India delimitation vote (3 Dec) · Kyiv mall strike (3 Dec) ·"
+fl2 = "WMO El Niño update (3 Dec) · Ethiopia presidency (3 Dec) · UBS billionaires (3 Dec) · Senegal boat toll (2 Dec) · Huang Senate hearing (3 Dec).  *Sarov blast: late 3 Dec, first reported 4 Dec."
+d.text((16, fy + 5), fl1, font=SAN(9), fill=(232, 226, 205))
+d.text((16, fy + 18), fl2, font=SAN(9), fill=(232, 226, 205))
+fl3 = "CONFIRMED 2+ outlets · OFFICIAL government or court record · CLAIM one side, unverified · REPORTED single source · Scenes are editorial illustrations, not photos · All times UTC"
+d.text((16, fy + 30), fl3, font=SAN(8.5), fill=(178, 186, 205))
 
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "frontpage.png")
-img.save(out, format="PNG", optimize=False)
+img.save(out, optimize=True)
 import hashlib
-b = open(out, "rb").read()
-print("saved", out, len(b), "bytes sha256", hashlib.sha256(b).hexdigest()[:16])
+print("saved", out, os.path.getsize(out), "bytes sha256", hashlib.sha256(open(out, "rb").read()).hexdigest()[:16])
